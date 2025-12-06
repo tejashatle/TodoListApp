@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -65,6 +66,18 @@ public class TodoController {
 		}
 		return new ResponseEntity("No Such Todo Found!", HttpStatus.NOT_FOUND);
 		
+		
+	}
+	
+	@DeleteMapping("/deleteTodo")
+	public String deleteTodo(@RequestParam("todoId") int todoId){
+		Todo todoToDelete = todoService.getTodoById(todoId).orElseThrow();
+		if(todoToDelete != null) {
+			todoService.deleteTodo(todoToDelete);
+			return "Todo deleted!";
+		}else {
+			return "Todo not found";
+		}
 		
 	}
 	

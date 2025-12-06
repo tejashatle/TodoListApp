@@ -44,4 +44,12 @@ public class TodoServiceImpl implements TodoService{
 		return todoRepository.save(todo);
 	}
 
+
+	@Override
+	public void deleteTodo(Todo todo) {
+		todoRepository.delete(todo);
+	}
+	
+	
+
 }

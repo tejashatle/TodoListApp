@@ -14,5 +14,7 @@ public interface TodoService {
 	public Optional<Todo> getTodoById(int todoId);
 	
 	public Todo updateTodo(Todo todo);
+	
+	public void deleteTodo(Todo todo);
 
 }
