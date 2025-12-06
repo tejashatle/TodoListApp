@@ -1,6 +1,7 @@
 package com.example.projects.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,8 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.example.projects.entity.Todo;
 import com.example.projects.service.TodoService;
 
@@ -39,5 +40,33 @@ public class TodoController {
 		}
 		return new ResponseEntity("Todo addition failed...", HttpStatus.NOT_FOUND);
 	}
+	
+	@PutMapping("/updateTodo")
+	public ResponseEntity<Todo> updateTodo(@RequestParam("todoId") int todoId, @RequestBody Todo todo){
+		
+		Todo todoToUpdate = todoService.getTodoById(todoId).orElseThrow();
+		
+		if(todoToUpdate != null) {
+			todoToUpdate.setTodoTitle(todo.getTodoTitle());
+			todoToUpdate.setTodoDescription(todo.getTodoDescription());
+			todoToUpdate.setPriority(todo.getPriority());
+			todoToUpdate.setIsCompleted(todo.getIsCompleted());
+			todoToUpdate.setDueDate(todo.getDueDate());
+			todoToUpdate.setBucketId(todo.getBucketId());
+	
+		
+			Todo updatedTodo = todoService.updateTodo(todoToUpdate);
+			
+			if(updatedTodo == null) {
+				return new ResponseEntity("Failed to update todo", HttpStatus.NOT_FOUND);
+			}
+			
+			return new ResponseEntity<Todo>(updatedTodo, HttpStatus.OK);
+		}
+		return new ResponseEntity("No Such Todo Found!", HttpStatus.NOT_FOUND);
+		
+		
+	}
+	
 	
 }

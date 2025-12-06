@@ -1,6 +1,7 @@
 package com.example.projects.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,19 @@ public class TodoServiceImpl implements TodoService{
 		
 		todoRepository.save(todo);
 		return todo;
+	}
+
+
+	@Override
+	public Optional<Todo> getTodoById(int todoId) {
+		
+		return todoRepository.findById(todoId);
+	}
+
+
+	@Override
+	public Todo updateTodo(Todo todo) {
+		return todoRepository.save(todo);
 	}
 
 }

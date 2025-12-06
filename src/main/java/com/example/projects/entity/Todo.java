@@ -76,6 +76,11 @@ public class Todo {
 	}
 
 
+	public String getTodoTitle() {
+		return todoTitle;
+	}
+
+
 	public Date getDueDate() {
 		return dueDate;
 	}
