@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -20,7 +21,7 @@ import com.example.projects.service.TodoService;
 
 @RestController
 @RequestMapping("/todo")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "https://todo-app-springreact.netlify.app")
 public class TodoController {
 	
 	@Autowired
@@ -83,5 +84,22 @@ public class TodoController {
 		
 	}
 	
+	@PatchMapping("/changeStatus/{todoId}/{status}")
+	public ResponseEntity<Todo> changeStatus(@PathVariable("todoId") int todoId, @PathVariable("status") String todoStatus){
+		Todo todoToChangeStatus = todoService.getTodoById(todoId).orElseThrow();
+		if(todoToChangeStatus != null) {
+			todoToChangeStatus.setTodoStatus(todoStatus);
+		
+			Todo updatedTodo = todoService.updateTodo(todoToChangeStatus);
+		
+			if(updatedTodo == null) {
+				return new ResponseEntity("Failed to update todo", HttpStatus.NOT_FOUND);
+			}
+		
+			return new ResponseEntity<Todo>(updatedTodo, HttpStatus.OK);
+		}
+		
+		return new ResponseEntity("No Such Todo Found!", HttpStatus.NOT_FOUND);
+	}
 	
 }

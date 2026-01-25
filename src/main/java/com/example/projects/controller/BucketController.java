@@ -22,7 +22,7 @@ import com.example.projects.service.TodoService;
 
 @RestController
 @RequestMapping("/bucket")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "https://todo-app-springreact.netlify.app")
 public class BucketController {
 	
 	@Autowired
