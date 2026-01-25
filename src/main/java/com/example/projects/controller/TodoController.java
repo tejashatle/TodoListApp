@@ -1,24 +1,26 @@
 package com.example.projects.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import com.example.projects.entity.Todo;
 import com.example.projects.service.TodoService;
 
 @RestController
 @RequestMapping("/todo")
+@CrossOrigin(origins = "http://localhost:3000")
 public class TodoController {
 	
 	@Autowired
@@ -42,18 +44,18 @@ public class TodoController {
 		return new ResponseEntity("Todo addition failed...", HttpStatus.NOT_FOUND);
 	}
 	
-	@PutMapping("/updateTodo")
-	public ResponseEntity<Todo> updateTodo(@RequestParam("todoId") int todoId, @RequestBody Todo todo){
+	@PutMapping("/updateTodo/{todoId}")
+	public ResponseEntity<Todo> updateTodo(@PathVariable("todoId") int todoId, @RequestBody Todo todo){
 		
 		Todo todoToUpdate = todoService.getTodoById(todoId).orElseThrow();
 		
 		if(todoToUpdate != null) {
 			todoToUpdate.setTodoTitle(todo.getTodoTitle());
 			todoToUpdate.setTodoDescription(todo.getTodoDescription());
-			todoToUpdate.setPriority(todo.getPriority());
-			todoToUpdate.setIsCompleted(todo.getIsCompleted());
-			todoToUpdate.setDueDate(todo.getDueDate());
-			todoToUpdate.setBucketId(todo.getBucketId());
+			todoToUpdate.setTodoPriority(todo.getTodoPriority());
+			todoToUpdate.setTodoStatus(todo.getTodoStatus());
+			todoToUpdate.setTodoDueDate(todo.getTodoDueDate());
+			todoToUpdate.setTodoBucketId(todo.getTodoBucketId());
 	
 		
 			Todo updatedTodo = todoService.updateTodo(todoToUpdate);
@@ -69,8 +71,8 @@ public class TodoController {
 		
 	}
 	
-	@DeleteMapping("/deleteTodo")
-	public String deleteTodo(@RequestParam("todoId") int todoId){
+	@DeleteMapping("/deleteTodo/{todoId}")
+	public String deleteTodo(@PathVariable("todoId") int todoId){
 		Todo todoToDelete = todoService.getTodoById(todoId).orElseThrow();
 		if(todoToDelete != null) {
 			todoService.deleteTodo(todoToDelete);

@@ -5,8 +5,10 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,6 +22,7 @@ import com.example.projects.service.TodoService;
 
 @RestController
 @RequestMapping("/bucket")
+@CrossOrigin(origins = "http://localhost:3000")
 public class BucketController {
 	
 	@Autowired
@@ -43,8 +46,8 @@ public class BucketController {
 		return new ResponseEntity("Bucket addition failed...", HttpStatus.NOT_FOUND);
 	}
 	
-	@PutMapping("/updateBucket")
-	public ResponseEntity<Bucket> updateBucket(@RequestParam("bucketId") int bucketId, @RequestBody Bucket bucket){
+	@PutMapping("/updateBucket/{bucketId}")
+	public ResponseEntity<Bucket> updateBucket(@PathVariable("bucketId") int bucketId, @RequestBody Bucket bucket){
 		Bucket bucketToUpdate = bucketService.getBucketById(bucketId).orElseThrow();
 		if(bucketToUpdate != null) {
 			bucketToUpdate.setBucketName(bucket.getBucketName());
@@ -64,8 +67,8 @@ public class BucketController {
 		
 	}
 	
-	@DeleteMapping("/deleteBucket")
-	public String deleteBucket(@RequestParam("bucketId") int bucketId) {
+	@DeleteMapping("/deleteBucket/{bucketId}")
+	public String deleteBucket(@PathVariable("bucketId") int bucketId) {
 		Bucket bucketToDelete = bucketService.getBucketById(bucketId).orElseThrow();
 		if(bucketToDelete != null) {
 			bucketService.deleteBucket(bucketToDelete);

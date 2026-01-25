@@ -16,12 +16,13 @@ public class Todo {
 	private int todoId;
 	private String todoTitle;
 	private String todoDescription;
-	private String isCompleted;
+	private String todoStatus;
 	
 	@Column(columnDefinition = "DATETIME")
-	private Date dueDate = new Date();
-	private String priority;
-	private long bucketId;
+	private Date todoDueDate = new Date();
+	private String todoPriority;
+	private long todoBucketId;
+	private String todoBucketName;
 	
 	
 	public Todo() {
@@ -29,16 +30,17 @@ public class Todo {
 	}
 
 
-	public Todo(int todoId, String todoTitle, String todoDescription, String isCompleted, Date dueDate,
-			String priority, long bucketId) {
+	public Todo(int todoId, String todoTitle, String todoDescription, String todoStatus, Date todoDueDate,
+			String todoPriority, long todoBucketId, String todoBucketName) {
 		super();
 		this.todoId = todoId;
 		this.todoTitle = todoTitle;
 		this.todoDescription = todoDescription;
-		this.isCompleted = isCompleted;
-		this.dueDate = dueDate;
-		this.priority = priority;
-		this.bucketId = bucketId;
+		this.todoStatus = todoStatus;
+		this.todoDueDate = todoDueDate;
+		this.todoPriority = todoPriority;
+		this.todoBucketId = todoBucketId;
+		this.todoBucketName = todoBucketName;
 	}
 
 
@@ -61,16 +63,7 @@ public class Todo {
 	}
 
 
-	public String getIsCompleted() {
-		return isCompleted;
-	}
-
-
-	public void setIsCompleted(String isCompleted) {
-		this.isCompleted = isCompleted;
-	}
-
-
+	
 	public void setTodoTitle(String todoTitle) {
 		this.todoTitle = todoTitle;
 	}
@@ -81,42 +74,66 @@ public class Todo {
 	}
 
 
-	public Date getDueDate() {
-		return dueDate;
+	public String getTodoStatus() {
+		return todoStatus;
 	}
 
 
-	public void setDueDate(Date dueDate) {
-		this.dueDate = dueDate;
+	public void setTodoStatus(String todoStatus) {
+		this.todoStatus = todoStatus;
 	}
 
 
-	public String getPriority() {
-		return priority;
+	public Date getTodoDueDate() {
+		return todoDueDate;
 	}
 
 
-	public void setPriority(String priority) {
-		this.priority = priority;
+	public void setTodoDueDate(Date todoDueDate) {
+		this.todoDueDate = todoDueDate;
 	}
 
 
-	public long getBucketId() {
-		return bucketId;
+	public String getTodoPriority() {
+		return todoPriority;
 	}
 
 
-	public void setBucketId(long bucketId) {
-		this.bucketId = bucketId;
+	public void setTodoPriority(String todoPriority) {
+		this.todoPriority = todoPriority;
+	}
+
+
+	public long getTodoBucketId() {
+		return todoBucketId;
+	}
+
+
+	public void setTodoBucketId(long todoBucketId) {
+		this.todoBucketId = todoBucketId;
+	}
+	
+
+
+	public String getTodoBucketName() {
+		return todoBucketName;
+	}
+
+
+	public void setTodoBucketName(String todoBucketName) {
+		this.todoBucketName = todoBucketName;
 	}
 
 
 	@Override
 	public String toString() {
 		return "Todo [todoId=" + todoId + ", todoTitle=" + todoTitle + ", todoDescription=" + todoDescription
-				+ ", isCompleted=" + isCompleted + ", dueDate=" + dueDate + ", priority=" + priority + ", bucketId="
-				+ bucketId + "]";
+				+ ", todoStatus=" + todoStatus + ", todoDueDate=" + todoDueDate + ", todoPriority=" + todoPriority
+				+ ", todoBucketId=" + todoBucketId + ", todoBucketName=" + todoBucketName + "]";
 	}
+
+
+	
 	
 	
 	
