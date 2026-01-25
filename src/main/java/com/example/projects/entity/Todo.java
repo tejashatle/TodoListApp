@@ -18,7 +18,7 @@ public class Todo {
 	private String todoDescription;
 	private String todoStatus;
 	
-	@Column(columnDefinition = "DATETIME")
+	@Column(columnDefinition = "TIMESTAMP")
 	private Date todoDueDate = new Date();
 	private String todoPriority;
 	private long todoBucketId;
