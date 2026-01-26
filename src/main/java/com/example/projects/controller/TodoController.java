@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.projects.entity.Bucket;
 import com.example.projects.entity.Todo;
 import com.example.projects.service.TodoService;
 
@@ -102,4 +103,10 @@ public class TodoController {
 		return new ResponseEntity("No Such Todo Found!", HttpStatus.NOT_FOUND);
 	}
 	
+	@GetMapping("/viewTodos/{bucketId}")
+	public List<Todo> getTodosByBucketId(@PathVariable("bucketId") int bucketId){
+		List<Todo> todosByBucketId = todoService.getTodosByBucketId(bucketId);
+		
+		return todosByBucketId;
+	}
 }

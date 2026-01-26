@@ -85,6 +85,12 @@ public class TodoServiceImpl implements TodoService{
 	public void deleteTodo(Todo todo) {
 		todoRepository.delete(todo);
 	}
+
+	@Override
+	public List<Todo> getTodosByBucketId(int bucketId) {
+		return todoRepository.findByTodoBucketId(bucketId);
+		
+	}
 	
 	
 

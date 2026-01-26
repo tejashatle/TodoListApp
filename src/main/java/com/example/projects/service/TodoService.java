@@ -16,5 +16,7 @@ public interface TodoService {
 	public Todo updateTodo(Todo todo);
 	
 	public void deleteTodo(Todo todo);
+	
+	public List<Todo> getTodosByBucketId(int bucketId);
 
 }
